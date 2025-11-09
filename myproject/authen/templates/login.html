@@ -1,0 +1,28 @@
+{% extends "main.html" %}
+{% load static %}
+
+{% block title %}
+    7DaysShopping_Mart_Login
+{% endblock title %}
+
+
+{% block content %}
+<h1 class='heading'>BRAND</h1>
+
+    <div class="form">
+        <h3>Login Form</h3><br>
+        {% if bool %}
+            <div class="error">
+                <h4>Invalid Credintials</h4>
+                <p style='color:black'>Are you new here? <a href="{% url "register" %}">Register.</a></p><br>
+            </div>
+        {% endif %}
+       <form action="#" method='POST'>
+            {% csrf_token %}
+            <input type="text" placeholder='User Name' name = 'username'><br>
+            <input type="Password" placeholder='Password' name = 'password'><br>
+            <button id='btn' type='submit'>Login</button>
+            <a href="{% url "register" %}">New User? <span style='color:black  '>Register here</span></a>
+       </form>
+    </div>
+{% endblock %}

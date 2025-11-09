@@ -1,0 +1,60 @@
+{% extends "main.html" %}
+{% load static %}
+{% block title %}
+    7DaysShopping_Mart_Home 
+{% endblock title %}
+
+
+{% block content %}
+    
+    <div class="container mt-1">
+        
+        <div class="row g-5">
+            <div>
+                <form action="{% url "search" %}" class="search-form" style="width:50%,margin:auto" method="GET">
+                    {% csrf_token %}
+                    <input type="text" placeholder="search product" class="serach-field" name="search">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>  
+            {% for product in result %}
+                <div class='col-sm-12 col-md-6 col-lg-4 col-xl-3'>
+                    <a style='text-decoration:None;' href="{% url "description" product.id %}" >
+                        <div class="card text-center">
+                        <div class="card-header">
+                            <img src="{{product.image.url}}" alt="Product" style='width=100%;height:35vh'>
+                        </div>
+                        <div class="card-body">
+                            <h5>{{product.name}}</h5>
+                            <p>${{product.price}}</p>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+            {% endfor %}
+            {% if no_result %}
+                <p class="text-center">No products matching your search</p>
+            {% endif %}
+        </div>
+
+            
+        <div class="row g-5">
+            {% for product in all_products %}
+                <div class='col-sm-12 col-md-6 col-lg-4 col-xl-3'>
+                    <a style='text-decoration:None;' href="{% url "description" product.id %}" >
+                        <div class="card text-center">
+                        <div class="card-header">
+                            <img src="{{product.image.url}}" alt="Product" style='width=100%;height:35vh'>
+                        </div>
+                        <div class="card-body">
+                            <h5>{{product.name}}</h5>
+                            <p>${{product.price}}</p>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>    
+{% endblock %}
+

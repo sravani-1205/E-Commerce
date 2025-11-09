@@ -1,0 +1,116 @@
+ {% extends "main.html" %}
+{% load static %}
+{% block title %}
+checkout Page
+{% endblock title %}
+
+
+
+{% block content %}
+<div class="container my-4">
+  <div class="row">
+
+    <!-- Swapped Position: IN YOUR BAG -->
+    <div class="col-12 col-lg-4 mt-4 mt-lg-0 border">
+      <div class="text-black mt-4 mt-md-0">
+        <div class="text-black justify-content-between" style="display: flex; align-items: center;">
+          <h4>Cart Summary</h4>
+          <a href="{% url "cart" %}"><p style="margin: 0;">Edit</p></a>
+        </div>
+      </div>
+      <table class="table">
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Total Price</th>
+        </tr>
+        {% for i in cart_products %}
+        <tr>
+          <td>{{ i.name }}</td>
+          <td>{{ i.quantity }} * {{i.price}}</td>
+          <td>&#8377;{{ i.total_price }}</td>
+        </tr>
+        {% endfor %}
+        <tr>
+          <td><b>Subtotal</b></td>
+          <td><b>{{cart_quantity}}</b></td>
+          <td><b>&#8377;{{subtotal}}</b></td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Total</b></td>
+          <td><b>&#8377;{{subtotal}}</b></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Swapped Position: DELIVERY OPTIONS -->
+    <div class="col-12 col-lg-8">
+      <div class="section-header">
+        <h3>DELIVERY OPTIONS</h3>
+      </div>
+
+      <form action="{% url "userdetails" %}" method="POST">
+        {% csrf_token %}
+        <div class="form-section">
+
+          <div class="btn-group toggle-btns mb-3 w-100" role="group">
+            <input type="radio" class="btn-check" name="deliveryOption" id="ship" value="SHIP">
+            <label class="btn btn-outline-dark" for="ship">SHIP</label>
+
+            <input type="radio" class="btn-check" name="deliveryOption" id="pickup" value="PICKUP">
+            <label class="btn btn-outline-dark" for="pickup">PICK UP</label>
+          </div>
+
+          <div class="mb-3">
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="addressType" id="homeOffice" value="Home/Office">
+              <label class="form-check-label" for="homeOffice">Home/Office</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="addressType" id="apo" value="APO/FPO">
+              <label class="form-check-label" for="apo">APO/FPO</label>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              <input type="text" class="form-control" placeholder="First Name" name='fn'>
+            </div>
+            <div class="col">
+              <input type="text" class="form-control" placeholder="Last Name" name='ln'>
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <textarea name="address" class="form-control" placeholder="Start typing the first line of your address"></textarea>
+            <p>Enter address manually</p>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col">
+              <input type="email" class="form-control" placeholder="Email" name='email'>
+            </div>
+            <div class="col">
+              <input type="text" class="form-control" placeholder="Phone Number" name='phone'>
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label for="">Payment Options</label>
+            <select id="options" class="form-control">
+              <option value="UPI">UPI</option>
+              <option value="COD">Cash On Delivery(10% extra)</option>
+              <option value="Net Banking">Net Banking</option>
+              <option value="credit card">Credit Card</option>
+              <option value="debit card">Debit Card</option>
+            </select>
+          </div>
+
+          <a href="{% url "thankyou" %}"><button type="submit" class="btn save-btn px-4 btn-warning ms-auto mt-1">SAVE & CONTINUE</button></a>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+{% endblock %} 

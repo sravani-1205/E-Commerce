@@ -1,0 +1,27 @@
+{% extends "main.html" %}
+{% load static %}
+
+{% block title %}
+    7DaysShopping_Mart_Register
+{% endblock title %}
+
+{% block content %}
+
+    <h1 class='heading'>BRAND</h1>
+    <div class="form">
+        <h3>Registration Form</h3><br>
+       <form action="#" method='POST'>
+            {% csrf_token %}
+            <input type="text" placeholder='User Name' name = 'username'><br>
+            <input type="text" placeholder='First Name' name = 'firstname'><br>
+            <input type="text" placeholder='Last Name' name = 'lastname'><br>
+            <input type="Email" placeholder='Email' name = 'email'><br>
+            <input type="Password" placeholder='Password' name = 'password'><br>
+            <button id='btn' type='submit'>Sign Up</button>
+            <a href="{% url "login" %}" >Already Registerd.<span>login</span></a>
+       </form>
+    </div>
+
+    
+
+{% endblock %}

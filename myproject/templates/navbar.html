@@ -1,0 +1,23 @@
+<nav>
+    <div class='logo'>BRAND</div>
+    <div class="links">
+        <ul>
+        <li><a href="{% url "home" %}">Home</a></li>
+        <li><a href="{% url "cart" %}">
+            <i class="fa-solid fa-cart-shopping"></i> {{count}}
+        </a></li>
+        <li><a href="{% url "contact" %}">Contact</a></li>
+        <li><a href="{% url "admin:index" %}">Admin</a></li>
+        {% if request.user.is_authenticated %}
+            <li><a id='logout' href="{% url "logout" %}">Logout</a></li>
+            <li><a href="{% url "profile" %}">                      
+                <i class='fa-solid fa-user'></i>
+            </a></li>
+        {% else %}
+            <li><a href="{% url "register" %}">Register</a></li>
+            <li><a href="{% url "login" %}">Login</a></li>
+        {% endif %}
+    </ul>
+    </div>
+</nav>
+<br><br>

@@ -1,0 +1,52 @@
+{% extends "main.html" %}
+{% load static %}
+
+{% block title %}
+    7DaysShopping_Mart_profile
+{% endblock title %}
+
+
+{% block content %}
+    <div class="profile">
+        <table cellspacing= '10'>
+            <tr align='center'>
+                <td  colspan='2'>
+                    <h1>Profile</h1>                    
+                </td>
+            </tr>
+            <tr align='center'>
+                <td  colspan='2'>
+                    <img class='profile_img' src="{% static "images/swan.jpg" %}" alt="">
+                    
+                </td>
+            </tr>
+            <tr>
+                <td>User Name : </td>
+                <td><h2>{{request.user.username}}</h2></td>
+            </tr>
+            <tr>
+                <td>First Name : </td>
+                <td><h2>{{request.user.first_name}}</h2></td>
+            </tr>
+            <tr>
+                <td>Last Name : </td>
+                <td><h2>{{request.user.last_name}}</h2></td>
+            </tr>
+            <tr>
+                <td>Email : </td>
+                <td><h2>{{request.user.email}}</h2></td>
+            </tr>
+            <tr align='center'>
+                <td>
+                    <a href="{% url "logout" %}">
+                        <button>Logout</button>
+                    </a>
+                </td>
+                <td><a href="{% url "logout" %}">
+                        <button>Change Password</button>
+                    </a></td>
+            </tr>
+        </table>
+    </div>
+{% endblock content %}
+
